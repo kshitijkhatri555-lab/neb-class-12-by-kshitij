@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEB Class 12 Hub (2083 Edition) — By Kshitij Khatri</title>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base editorial aesthetics & custom scrollbars */
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    /* Smooth reading font scaling container */
+    #reading-root {
+      font-size: var(--reading-size, 15px);
+      transition: font-size 0.15s ease;
+    }
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+    /* Accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner { overflow: hidden; }
+    /* Ledger ruled table aesthetic */
+    .ledger-table th, .ledger-table td {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 0.55rem 0.75rem;
+    }
+    @media print {
+      header, aside, #no-print-controls, footer { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl border border-slate-700/40 transition-all">
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 glass bg-white/80 dark:bg-[#0B0F19]/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" aria-label="Toggle Sidebar" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-display font-extrabold text-sm shadow-sm shrink-0">
+          12
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-base sm:text-lg tracking-tight truncate">NEB Class 12 Hub</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30">
+              Edition 2083 (2026)
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Designed &amp; Curated by <span class="font-semibold text-slate-700 dark:text-slate-200">Kshitij Khatri</span></p>
+        </div>
+      </div>
+
+      <!-- Global Quick Search -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+        <input id="global-search" type="search" placeholder="Search notes, formulas, formats, or questions..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+      </div>
+      <!-- Controls: Font Size + Quick Calculator + Dark Mode -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="toggleQuickCalcDrawer()" title="Quick Scientific Calculator" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 transition">
+          <span>🧮</span>
+          <span class="hidden sm:inline">Quick Calc</span>
+        </button>
+        <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-900 rounded-xl p-0.5 border border-slate-200 dark:border-slate-800" title="Reading Font Size">
+          <button onclick="adjustFontSize(-1)" class="px-2 py-1 text-xs font-semibold rounded-lg hover:bg-white dark:hover:bg-slate-800 transition">A-</button>
+          <button onclick="adjustFontSize(1)" class="px-2 py-1 text-xs font-semibold rounded-lg hover:bg-white dark:hover:bg-slate-800 transition">A+</button>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+          <svg id="sun-icon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moon-icon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-4 pb-3">
+      <input id="global-search-mobile" type="search" placeholder="Search notes, formulas, formats, or questions..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6 relative">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 lg:top-24 left-0 z-30 h-[calc(100vh-4rem)] lg:h-[calc(100vh-7rem)] w-64 shrink-0 bg-white lg:bg-transparent dark:bg-[#0B0F19] lg:dark:bg-transparent border-r lg:border-r-0 border-slate-200 dark:border-slate-800 p-4 lg:p-0 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <nav class="space-y-6">
+        <!-- Main Views -->
+        <div>
+          <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Workspace</p>
+          <div class="space-y-1">
+            <button data-view="dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span>🏠</span> Overview &amp; Progress
+            </button>
+            <button data-view="formats" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span>📐</span> Account Formats Hub
+            </button>
+            <button data-view="quiz" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span>⚡</span> 2083 Quiz &amp; Solver
+            </button>
+            <button data-view="calculator" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span>🧮</span> NEB Calculator Hub
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Core Subjects -->
+        <div>
+          <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">All 6 Core Subjects</p>
+          <div id="sidebar-subjects" class="space-y-1"></div>
+        </div>
+
+        <!-- Saved Progress Card -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Study Progress</span>
+            <span id="sidebar-progress-pct" class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+            Best Quiz Score: <span id="sidebar-quiz-score" class="font-mono font-semibold text-slate-700 dark:text-slate-200">—</span>
+          </p>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 z-20 hidden lg:hidden"></div>
+
+    <!-- Main Dynamic Content -->
+    <main id="reading-root" class="flex-1 min-w-0 space-y-6 pb-12">
+      <!-- Search Results Panel (Hidden unless searching) -->
+      <section id="search-results-panel" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-500/30 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-display font-bold text-base">Search Results</h2>
+          <button onclick="clearSearch()" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Clear</button>
+        </div>
+        <div id="search-results-list" class="space-y-2"></div>
+      </section>
+
+      <!-- VIEW 1: Dashboard Overview -->
+      <section id="view-dashboard" class="view-section space-y-6">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg border border-slate-800">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+          <div class="relative max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Latest NEB 2083 Syllabus &amp; Model Questions
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Your complete Class 12 NEB reading &amp; exam-prep hub.
+            </h2>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Structured chapter notes across all 6 core subjects, authentic Accountancy formats with a live Cost Sheet calculator, Economics SVG curves, and 2083 interactive MCQs — all in one minimalist space curated by <strong class="text-white">Kshitij Khatri</strong>.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="switchView('formats')" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold shadow-sm transition">
+                Open Account Formats
+              </button>
+              <button onclick="switchView('quiz')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold transition">
+                Solve 2083 Questions →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Core Subjects</p>
+            <p class="mt-1 font-display text-2xl font-bold">6</p>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">Mgmt + Comp. Sci</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Chapters Completed</p>
+            <p id="stat-chapters" class="mt-1 font-display text-2xl font-bold">0 / 0</p>
+            <p class="text-[11px] text-slate-500 mt-1">Saved locally</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Account Formats</p>
+            <p class="mt-1 font-display text-2xl font-bold">5</p>
+            <p class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-1">+ Live Calculator</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Practice MCQs</p>
+            <p id="stat-mcqs" class="mt-1 font-display text-2xl font-bold">18+</p>
+            <p class="text-[11px] text-amber-600 dark:text-amber-400 mt-1">2083 Pattern</p>
+          </div>
+        </div>
+
+        <!-- 6 Subject Cards Grid -->
+        <div>
+          <h3 class="font-display font-bold text-lg mb-4">Explore All 6 Subjects</h3>
+          <div id="dashboard-subject-grid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Subject Detail Reader -->
+      <section id="view-subject" class="view-section hidden space-y-6">
+        <div id="subject-content"></div>
+      </section>
+
+      <!-- VIEW 3: Dedicated Accountancy Formats & Figures Hub -->
+      <section id="view-formats" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Blueprint Hub • Code 1041</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Accountancy Formats &amp; Figures</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">NEB-standard tabular formats, journal entries, and a live Cost Sheet calculator.</p>
+          </div>
+          <button onclick="window.print()" id="no-print-controls" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition shrink-0">
+            <span>🖨️</span> Print Formats
+          </button>
+        </div>
+
+        <!-- 1. Interactive Live Cost Sheet Calculator -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-lg">1. Cost Sheet Format &amp; Live Calculator</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Plug in figures below to automatically compute Prime Cost, Works Cost, Cost of Production, Total Cost &amp; Sales.</p>
+            </div>
+            <button onclick="copyText('Prime Cost = DM + DL + DE | Works Cost = Prime Cost + Factory OH | Cost of Production = Works Cost + Admin OH | Total Cost = COP + Selling & Dist OH | Sales = Total Cost + Profit')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 transition">
+              Copy Formula
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm ledger-table border-collapse">
+              <thead class="bg-slate-50 dark:bg-slate-800/70 text-left">
+                <tr>
+                  <th>Particulars</th>
+                  <th class="w-40 text-right">Amount (Rs.)</th>
+                  <th class="w-40 text-right">Total (Rs.)</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-xs sm:text-sm">
+                <tr>
+                  <td class="font-sans">Direct Material Consumed</td>
+                  <td class="text-right"><input id="cs-dm" type="number" value="150000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr>
+                  <td class="font-sans">Direct Labour / Wages</td>
+                  <td class="text-right"><input id="cs-dl" type="number" value="80000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr>
+                  <td class="font-sans">Direct Expenses</td>
+                  <td class="text-right"><input id="cs-de" type="number" value="20000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr class="bg-indigo-50/60 dark:bg-indigo-500/10 font-semibold">
+                  <td class="font-sans">Prime Cost</td>
+                  <td class="text-right">—</td>
+                  <td id="cs-prime" class="text-right text-indigo-700 dark:text-indigo-300">250,000</td>
+                </tr>
+                <tr>
+                  <td class="font-sans">(+) Factory / Works Overheads</td>
+                  <td class="text-right"><input id="cs-foh" type="number" value="45000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-800/50 font-semibold">
+                  <td class="font-sans">Works / Factory Cost</td>
+                  <td class="text-right">—</td>
+                  <td id="cs-works" class="text-right">295,000</td>
+                </tr>
+                <tr>
+                  <td class="font-sans">(+) Administrative / Office Overheads</td>
+                  <td class="text-right"><input id="cs-aoh" type="number" value="30000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-800/50 font-semibold">
+                  <td class="font-sans">Cost of Production</td>
+                  <td class="text-right">—</td>
+                  <td id="cs-cop" class="text-right">325,000</td>
+                </tr>
+                <tr>
+                  <td class="font-sans">(+) Selling &amp; Distribution Overheads</td>
+                  <td class="text-right"><input id="cs-soh" type="number" value="25000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-800/50 font-semibold">
+                  <td class="font-sans">Total Cost / Cost of Sales</td>
+                  <td class="text-right">—</td>
+                  <td id="cs-total" class="text-right">350,000</td>
+                </tr>
+                <tr>
+                  <td class="font-sans">(+) Profit (or - Loss)</td>
+                  <td class="text-right"><input id="cs-profit" type="number" value="70000" class="w-full text-right bg-transparent focus:outline-none focus:ring-1 focus:ring-indigo-500 rounded px-1" /></td>
+                  <td class="text-right text-slate-400">—</td>
+                </tr>
+                <tr class="bg-emerald-50/70 dark:bg-emerald-500/10 font-bold">
+                  <td class="font-sans">Sales Value</td>
+                  <td class="text-right">—</td>
+                  <td id="cs-sales" class="text-right text-emerald-700 dark:text-emerald-300">420,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Store Ledger (FIFO) vs Bin Card -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="font-display font-bold text-lg">2. Store Ledger (FIFO) vs. Bin Card</h3>
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+              <p class="font-semibold text-indigo-600 dark:text-indigo-400 mb-1">Store Ledger (Accounting Record)</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
+                <li>Maintained by the <strong>Cost Accounting Department</strong>.</li>
+                <li>Records <strong>both quantity and monetary value</strong> (Rate &amp; Amount).</li>
+                <li>Posted periodically from GRNs and Material Requisitions.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+              <p class="font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Bin Card (Physical Store Record)</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
+                <li>Maintained by the <strong>Storekeeper</strong> inside the store room.</li>
+                <li>Records <strong>quantities only</strong> (No price/amount column).</li>
+                <li>Updated immediately upon every physical receipt or issue.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs ledger-table border-collapse text-center">
+              <thead class="bg-slate-50 dark:bg-slate-800/70">
+                <tr>
+                  <th rowspan="2">Date</th>
+                  <th rowspan="2">Particulars</th>
+                  <th colspan="3">Receipts (Purchases)</th>
+                  <th colspan="3">Issues (Sales/Prod.)</th>
+                  <th colspan="3">Balance</th>
+                </tr>
+                <tr>
+                  <th>Qty</th><th>Rate</th><th>Amt</th>
+                  <th>Qty</th><th>Rate</th><th>Amt</th>
+                  <th>Qty</th><th>Rate</th><th>Amt</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-slate-600 dark:text-slate-300">
+                <tr><td>2083-01-01</td><td class="font-sans">Opening Bal</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>100</td><td>50</td><td>5,000</td></tr>
+                <tr><td>2083-01-05</td><td class="font-sans">Purchase</td><td>200</td><td>55</td><td>11,000</td><td>—</td><td>—</td><td>—</td><td>100 / 200</td><td>50 / 55</td><td>16,000</td></tr>
+                <tr><td>2083-01-10</td><td class="font-sans">Issue (FIFO: 150)</td><td>—</td><td>—</td><td>—</td><td>100 + 50</td><td>50 / 55</td><td>7,750</td><td>150</td><td>55</td><td>8,250</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Journal Entries for Shares -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3">
+          <h3 class="font-display font-bold text-lg">3. Journal Entries: Issue, Forfeiture &amp; Re-issue of Shares</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm ledger-table border-collapse">
+              <thead class="bg-slate-50 dark:bg-slate-800/70 text-left">
+                <tr><th class="w-1/3">Transaction</th><th>Journal Entry (Dr. / Cr.)</th></tr>
+              </thead>
+              <tbody class="font-mono text-xs">
+                <tr>
+                  <td class="font-sans font-medium">On Application Receipt</td>
+                  <td>Bank A/c ...Dr.<br>&nbsp;&nbsp;To Share Application A/c</td>
+                </tr>
+                <tr>
+                  <td class="font-sans font-medium">Allotment with Premium</td>
+                  <td>Share Allotment A/c ...Dr.<br>&nbsp;&nbsp;To Share Capital A/c<br>&nbsp;&nbsp;To Securities Premium A/c</td>
+                </tr>
+                <tr>
+                  <td class="font-sans font-medium">Forfeiture of Shares (Issued at Par)</td>
+                  <td>Share Capital A/c (Called-up) ...Dr.<br>&nbsp;&nbsp;To Share Forfeiture A/c (Paid)<br>&nbsp;&nbsp;To Calls-in-Arrears A/c (Unpaid)</td>
+                </tr>
+                <tr>
+                  <td class="font-sans font-medium">Re-issue of Forfeited Shares (at Discount)</td>
+                  <td>Bank A/c ...Dr.<br>Share Forfeiture A/c (Discount) ...Dr.<br>&nbsp;&nbsp;To Share Capital A/c</td>
+                </tr>
+                <tr>
+                  <td class="font-sans font-medium">Transfer of Balance to Capital Reserve</td>
+                  <td>Share Forfeiture A/c ...Dr.<br>&nbsp;&nbsp;To Capital Reserve A/c</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 & 5. Financial Statements & Reconciliation -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="font-display font-bold text-base mb-3">4. Cash Flow Statement (Direct Method)</h3>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-600 dark:text-slate-300">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <p class="font-semibold text-slate-900 dark:text-white">A. Operating Activities</p>
+                <p class="text-xs mt-1">Cash from Customers + Cash Paid to Suppliers &amp; Employees - Interest/Tax Paid.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <p class="font-semibold text-slate-900 dark:text-white">B. Investing Activities</p>
+                <p class="text-xs mt-1">Sale of Fixed Assets / Investments - Purchase of Fixed Assets / Investments.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <p class="font-semibold text-slate-900 dark:text-white">C. Financing Activities</p>
+                <p class="text-xs mt-1">Issue of Shares/Debentures - Redemption/Repayment - Dividend Paid.</p>
+              </div>
+              <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 pt-1">Closing Cash = (A + B + C) + Opening Cash &amp; Bank</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="font-display font-bold text-base mb-3">5. Cost Reconciliation Rules (Base: Cost Profit)</h3>
+            <table class="w-full text-xs ledger-table border-collapse">
+              <thead class="bg-slate-50 dark:bg-slate-800/70">
+                <tr><th class="text-left">Item Difference</th><th class="w-20 text-center">Action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Overheads Over-absorbed in Cost A/c</td><td class="text-center font-bold text-emerald-600">ADD (+)</td></tr>
+                <tr><td>Overheads Under-absorbed in Cost A/c</td><td class="text-center font-bold text-rose-600">LESS (-)</td></tr>
+                <tr><td>Opening Stock Overvalued in Cost A/c</td><td class="text-center font-bold text-emerald-600">ADD (+)</td></tr>
+                <tr><td>Closing Stock Overvalued in Cost A/c</td><td class="text-center font-bold text-rose-600">LESS (-)</td></tr>
+                <tr><td>Purely Financial Income (Dividend, Rent)</td><td class="text-center font-bold text-emerald-600">ADD (+)</td></tr>
+                <tr><td>Purely Financial Loss (Tax, Goodwill w/o)</td><td class="text-center font-bold text-rose-600">LESS (-)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: 2083 Quiz & Subjective Practice Solver -->
+      <section id="view-quiz" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Interactive Exam Prep</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">2083 Model Questions &amp; Quiz</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Test yourself with instant MCQ feedback and reveal structured marking schemes for subjective questions.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2 shrink-0">
+            <span class="text-xs text-slate-500">Score:</span>
+            <span id="live-quiz-score" class="font-mono font-bold text-base text-indigo-600 dark:text-indigo-400">0 / 0</span>
+            <button onclick="resetQuiz()" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline ml-1">Retry</button>
+          </div>
+        </div>
+
+        <!-- Subject Filter Pills -->
+        <div id="quiz-filters" class="flex flex-wrap gap-2"></div>
+
+        <!-- Interactive MCQ Section -->
+        <div>
+          <h3 class="font-display font-bold text-lg mb-3">Group A: Objective MCQs (1 Mark Each)</h3>
+          <div id="mcq-container" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Subjective Accordion Section -->
+        <div class="pt-4">
+          <h3 class="font-display font-bold text-lg mb-3">Group B &amp; C: Short &amp; Long Answer Practice (2083 Pattern)</h3>
+          <div id="subjective-container" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: Dedicated NEB Class 12 Calculator Hub -->
+      <section id="view-calculator" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Exam &amp; Practical Toolkit • 2083</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">NEB Class 12 Calculator Hub</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Scientific exam calculator, Accountancy depreciation &amp; ratio/BEP tools, and NEB GPA estimator.</p>
+          </div>
+          <!-- Mode Tabs -->
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <button onclick="switchCalcTab('scientific')" data-calc-tab="scientific" class="calc-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
+              Scientific
+            </button>
+            <button onclick="switchCalcTab('accountancy')" data-calc-tab="accountancy" class="calc-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+              Accountancy Tools
+            </button>
+            <button onclick="switchCalcTab('gpa')" data-calc-tab="gpa" class="calc-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+              GPA Estimator
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE 1: Scientific & NEB Exam Calculator -->
+        <div id="calc-panel-scientific" class="calc-panel grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Scientific &amp; Exam Calculator (Keyboard Enabled)</span>
+              <span id="calc-mem-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">MEM: 0</span>
+            </div>
+
+            <!-- Display -->
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4 mb-4 text-right">
+              <div id="sci-expr" class="font-mono text-xs sm:text-sm text-slate-500 dark:text-slate-400 min-h-[1.25rem] break-all">0</div>
+              <div id="sci-result" class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 break-all">0</div>
+            </div>
+
+            <!-- Scientific Function Row -->
+            <div class="grid grid-cols-5 gap-2 mb-2 font-mono text-xs">
+              <button onclick="sciFn('sin(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">sin</button>
+              <button onclick="sciFn('cos(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">cos</button>
+              <button onclick="sciFn('tan(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">tan</button>
+              <button onclick="sciFn('log(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">log₁₀</button>
+              <button onclick="sciFn('ln(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">ln</button>
+            </div>
+
+            <!-- Second Scientific & Memory Row -->
+            <div class="grid grid-cols-5 gap-2 mb-3 font-mono text-xs">
+              <button onclick="sciFn('sqrt(')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">√x</button>
+              <button onclick="sciAppend('^')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">xʸ</button>
+              <button onclick="sciAppend('π')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">π</button>
+              <button onclick="sciAppend('e')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 font-semibold transition">e</button>
+              <button onclick="sciMem('add')" class="py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-semibold transition">M+</button>
+            </div>
+
+            <!-- Main Keypad -->
+            <div class="grid grid-cols-4 gap-2 font-mono text-sm">
+              <button onclick="sciClear()" class="py-3 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 text-rose-700 dark:text-rose-300 font-bold transition">AC</button>
+              <button onclick="sciBackspace()" class="py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition">⌫</button>
+              <button onclick="sciMem('recall')" class="py-3 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 hover:bg-amber-100 text-amber-700 dark:text-amber-300 text-xs font-semibold transition">MR</button>
+              <button onclick="sciMem('clear')" class="py-3 rounded-xl bg-amber-50/70 dark:bg-amber-500/10 hover:bg-amber-100 text-amber-700 dark:text-amber-300 text-xs font-semibold transition">MC</button>
+
+              <button onclick="sciAppend('(')" class="py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition">(</button>
+              <button onclick="sciAppend(')')" class="py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition">)</button>
+              <button onclick="sciAppend('%')" class="py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition">%</button>
+              <button onclick="sciAppend('/')" class="py-3 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-bold transition">÷</button>
+
+              <button onclick="sciAppend('7')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">7</button>
+              <button onclick="sciAppend('8')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">8</button>
+              <button onclick="sciAppend('9')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">9</button>
+              <button onclick="sciAppend('*')" class="py-3 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-bold transition">×</button>
+
+              <button onclick="sciAppend('4')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">4</button>
+              <button onclick="sciAppend('5')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">5</button>
+              <button onclick="sciAppend('6')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">6</button>
+              <button onclick="sciAppend('-')" class="py-3 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-bold transition">−</button>
+
+              <button onclick="sciAppend('1')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">1</button>
+              <button onclick="sciAppend('2')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">2</button>
+              <button onclick="sciAppend('3')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">3</button>
+              <button onclick="sciAppend('+')" class="py-3 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-bold transition">+</button>
+
+              <button onclick="sciAppend('0')" class="col-span-2 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">0</button>
+              <button onclick="sciAppend('.')" class="py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-400 font-semibold transition">.</button>
+              <button onclick="sciEvaluate()" class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-sm transition">=</button>
+            </div>
+          </div>
+
+          <!-- Calculation History -->
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-base">Recent Calculations</h3>
+                <button onclick="clearCalcHistory()" class="text-xs text-slate-500 hover:text-rose-500 transition">Clear</button>
+              </div>
+              <div id="sci-history" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                <p class="text-xs text-slate-400">No calculations yet. Type or click numbers to compute.</p>
+              </div>
+            </div>
+            <p class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+              Tip: Trig functions (<span class="font-mono">sin</span>, <span class="font-mono">cos</span>, <span class="font-mono">tan</span>) use degrees for quick NEB physics/math checks.
+            </p>
+          </div>
+        </div>
+
+        <!-- MODE 2: Accountancy Quick Calculators (Depreciation + Ratio & Break-Even) -->
+        <div id="calc-panel-accountancy" class="calc-panel hidden space-y-6">
+          <!-- 2A: Depreciation Calculator (SLM & WDV) -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg">Depreciation Calculator (SLM &amp; WDV / Diminishing Balance)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Compute annual depreciation and view year-wise asset schedule.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs sm:text-sm">
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Asset Cost (Rs.)</label>
+                <input id="dep-cost" type="number" value="200000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Scrap / Salvage (Rs.)</label>
+                <input id="dep-scrap" type="number" value="20000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Useful Life (Years)</label>
+                <input id="dep-life" type="number" value="5" min="1" max="25" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">WDV Rate (%)</label>
+                <input id="dep-rate" type="number" value="15" min="0" max="100" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Method</label>
+                <select id="dep-method" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+                  <option value="slm">Straight-Line (SLM)</option>
+                  <option value="wdv">Diminishing (WDV)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200/70 dark:border-indigo-500/25 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="font-medium text-indigo-900 dark:text-indigo-200">Year 1 Depreciation: <strong id="dep-y1" class="font-mono">Rs. 36,000</strong></span>
+              <span class="font-mono text-indigo-700 dark:text-indigo-300" id="dep-formula-note">SLM = (Cost - Scrap) / Life</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs ledger-table border-collapse text-right font-mono">
+                <thead class="bg-slate-50 dark:bg-slate-800/70">
+                  <tr>
+                    <th class="text-left">Year</th>
+                    <th>Opening WDV</th>
+                    <th>Depreciation</th>
+                    <th>Closing WDV</th>
+                  </tr>
+                </thead>
+                <tbody id="dep-schedule-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2B: Ratio & Break-Even Quick Solver -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg">Ratio &amp; Break-Even Point (BEP) Quick Solver</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Instant Gross/Net Profit Ratios, Current Ratio, and BEP in Units &amp; Rupees.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Net Sales (Rs.)</label>
+                <input id="rb-sales" type="number" value="500000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Gross Profit (Rs.)</label>
+                <input id="rb-gp" type="number" value="150000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Net Profit (Rs.)</label>
+                <input id="rb-np" type="number" value="75000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Fixed Cost (Rs.)</label>
+                <input id="rb-fc" type="number" value="120000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Selling Price / Unit (Rs.)</label>
+                <input id="rb-sp" type="number" value="100" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Variable Cost / Unit (Rs.)</label>
+                <input id="rb-vc" type="number" value="60" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Current Assets (Rs.)</label>
+                <input id="rb-ca" type="number" value="240000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1">Current Liabilities (Rs.)</label>
+                <input id="rb-cl" type="number" value="120000" class="w-full px-3 py-2 rounded-xl font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <p class="text-[11px] text-slate-500">Gross Profit Ratio</p>
+                <p id="out-gpr" class="font-mono font-bold text-base text-indigo-600 dark:text-indigo-400 mt-0.5">30.00%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <p class="text-[11px] text-slate-500">Net Profit Ratio</p>
+                <p id="out-npr" class="font-mono font-bold text-base text-emerald-600 dark:text-emerald-400 mt-0.5">15.00%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <p class="text-[11px] text-slate-500">Current Ratio</p>
+                <p id="out-cr" class="font-mono font-bold text-base mt-0.5">2.00 : 1</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <p class="text-[11px] text-slate-500">BEP (Units)</p>
+                <p id="out-bep-u" class="font-mono font-bold text-base text-amber-600 dark:text-amber-400 mt-0.5">3,000</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <p class="text-[11px] text-slate-500">BEP (Sales Rs.)</p>
+                <p id="out-bep-rs" class="font-mono font-bold text-base text-amber-600 dark:text-amber-400 mt-0.5">Rs. 3,00,000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 3: NEB Class 12 GPA & Marks Estimator -->
+        <div id="calc-panel-gpa" class="calc-panel hidden rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-lg">NEB Class 12 GPA &amp; Marks Estimator</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Enter marks out of 100 (Theory + Practical/Internal combined) for each subject.</p>
+            </div>
+            <button onclick="resetGpaDefaults()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              Reset Sample Marks
+            </button>
+          </div>
+
+          <div id="gpa-rows" class="space-y-2.5"></div>
+
+          <div class="grid sm:grid-cols-3 gap-4 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-xs text-slate-500">Total Marks</p>
+              <p id="gpa-total-marks" class="font-mono text-xl font-bold mt-1">0 / 600</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+              <p class="text-xs text-slate-500">Estimated Percentage</p>
+              <p id="gpa-pct" class="font-mono text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">0.00%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/70 dark:border-indigo-500/30">
+              <p class="text-xs text-indigo-700 dark:text-indigo-300 font-medium">Estimated NEB GPA</p>
+              <p id="gpa-score" class="font-mono text-2xl font-extrabold text-indigo-700 dark:text-indigo-300 mt-0.5">0.00</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-over Quick Scientific Calculator Drawer -->
+  <div id="quick-calc-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-sm">Quick NEB Calculator</h3>
+        <p class="text-[11px] text-slate-500">Instant scientific check while reading</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleQuickCalcDrawer(); switchView('calculator');" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Full Hub</button>
+        <button onclick="toggleQuickCalcDrawer()" aria-label="Close Quick Calculator" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+    </div>
+    <div id="quick-calc-mount" class="p-4 overflow-y-auto flex-1"></div>
+  </div>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-[#0B0F19]/60 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>Crafted with precision by <span class="font-semibold text-slate-800 dark:text-slate-200">Kshitij Khatri</span> • NEB Class 12 Hub (2083 Edition)</p>
+      <p>Minimalist Reading &amp; Exam Prep Experience</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // 1. DATA: ALL 6 CORE SUBJECTS (NEB CLASS 12 — 2083 EDITION)
+    // ============================================================
+    const SUBJECTS = [
+      {
+        id: 'accountancy',
+        name: 'Accountancy',
+        code: '1041',
+        emoji: '📊',
+        marks: '75 Theory + 25 Internal (Group A: 11×1, B: 8×5, C: 3×8)',
+        color: 'indigo',
+        summary: 'Company Accounting, NFRS Financial Statements, Cost Accounting & Computerized Accounting Systems.',
+        chapters: [
+          { id: 'acc-1', title: 'Accounting for Shares (Issue, Forfeiture & Re-issue)', note: 'Shares can be issued at par, premium, or discount. Forfeited share balance after re-issue discount is transferred to Capital Reserve.' },
+          { id: 'acc-2', title: 'Issue & Redemption of Debentures', note: 'Debentures are long-term debt instruments carrying fixed interest. Redemption may occur at par or premium out of profits or capital.' },
+          { id: 'acc-3', title: 'Financial Statements of a Company (NFRS)', note: 'Multi-step Income Statement, Statement of Financial Position (Balance Sheet), and 12-column Worksheet adjustments.' },
+          { id: 'acc-4', title: 'Cash Flow Statement (Direct & Indirect)', note: 'Classifies cash inflows/outflows into Operating, Investing, and Financing activities to reconcile opening and closing cash.' },
+          { id: 'acc-5', title: 'Cost Sheet & Unit Output Costing', note: 'Prime Cost → Works Cost → Cost of Production → Total Cost → Sales. Essential for tender/quotation price calculations.' },
+          { id: 'acc-6', title: 'Store Ledger (FIFO / LIFO) & Labour Overheads', note: 'FIFO issues oldest stock first. Includes Piece Rate vs Time Rate wage systems and Overhead allocation.' },
+          { id: 'acc-7', title: 'Cost Reconciliation Statement', note: 'Reconciles profit shown by Cost Accounts with Financial Accounts due to stock valuation, overheads, and purely financial items.' },
+          { id: 'acc-8', title: 'Computer System in Accounting', note: 'Use of accounting software (Tally, Busy, QuickBooks) for automated ledger posting, trial balance, and real-time reporting.' }
+        ],
+        formulas: [
+          'Capital Reserve = (Forfeited Amt / Shares Forfeited × Shares Re-issued) - Re-issue Discount',
+          'EOQ (Economic Order Quantity) = √(2 × A × O / C)',
+          'Net Cash from Operating = Cash from Customers - Cash Paid to Suppliers & Employees - Tax Paid'
+        ],
+        tips: 'Always draw neat ruled tables with narration for journal entries. Check if closing stock is valued at FIFO or LIFO before posting the Balance column.'
+      },
+      {
+        id: 'economics',
+        name: 'Economics',
+        code: '3041',
+        emoji: '📈',
+        marks: '75 Theory + 25 Internal',
+        color: 'emerald',
+        summary: 'Microeconomics, Market Structure, Factor Pricing, Macroeconomics, Banking, Trade & Development.',
+        hasDiagram: true,
+        chapters: [
+          { id: 'eco-1', title: 'Division of Labour & Cost/Revenue Curves', note: 'Specialization increases efficiency. Understand TC, AC, MC, TR, AR, and MR curves and their inter-relationships.' },
+          { id: 'eco-2', title: 'Market Structure & Price Determination', note: 'Perfect Competition (P = AR = MR = MC at equilibrium), Monopoly (P > MC), and Monopolistic Competition.' },
+          { id: 'eco-3', title: 'Factor Pricing (Rent, Wages, Interest, Profit)', note: 'Ricardian Theory of Rent, Marginal Productivity Theory of Wages, Loanable Funds Theory, and Innovation Theory of Profit.' },
+          { id: 'eco-4', title: 'Banking & Monetary Policy', note: 'Functions of Central Bank (Nepal Rastra Bank): CRR, SLR, Bank Rate, Open Market Operations to control inflation.' },
+          { id: 'eco-5', title: 'Government Finance & Taxation', note: 'Direct vs Indirect taxes, progressive vs proportional tax, government budget, and public debt.' },
+          { id: 'eco-6', title: 'International Trade & Development Economics', note: 'Comparative Cost Theory, Balance of Payments vs Balance of Trade, and Sustainable Development Goals (SDGs).' }
+        ],
+        formulas: [
+          'MC = ΔTC / ΔQ  |  MR = ΔTR / ΔQ  |  AC = TC / Q',
+          'Equilibrium Condition: MC = MR and MC cuts MR from below',
+          'Money Multiplier = 1 / CRR'
+        ],
+        tips: 'Always label X-axis (Quantity/Output) and Y-axis (Price/Cost/Revenue) clearly on every diagram in the NEB board exam.'
+      },
+      {
+        id: 'english',
+        name: 'English',
+        code: '0041',
+        emoji: '📖',
+        marks: '75 Theory + 25 Internal (Literature, Grammar, Writing)',
+        color: 'amber',
+        summary: 'Literature (Stories, Poems, Essays, One-act Plays), Grammar Rules, Comprehension & Writing Formats.',
+        chapters: [
+          { id: 'eng-1', title: 'Short Stories', note: 'Key texts: "A Respectable Woman" (Kate Chopin), "A Very Old Man with Enormous Wings" (Gabriel García Márquez), "Neighbours" (Tim Winton), "The Treasure in the Forest".' },
+          { id: 'eng-2', title: 'Poems', note: 'Key texts: "A Day" (Emily Dickinson), "Every Morning I Wake" (Dylan Thomas), "I Was My Own Route" (Julia de Burgos), "Soft Storm" (Abhi Subedi).' },
+          { id: 'eng-3', title: 'Essays', note: 'Key texts: "On Libraries" (Oliver Sacks), "Marriage as a Social Institution" (Stephen L. Nock), "Knowledge and Wisdom" (Bertrand Russell).' },
+          { id: 'eng-4', title: 'One-Act Plays', note: 'Focus on "A Matter of Husbands" (Ferenc Molnár) and "Facing Death" (August Strindberg) — themes, irony, and character motivations.' },
+          { id: 'eng-5', title: 'Grammar & Vocabulary', note: 'Subject-Verb Agreement, Reported Speech, Passive Voice, Conditional Sentences, Modals, Prepositions, and Adjectives/Adverbs.' },
+          { id: 'eng-6', title: 'Writing Formats (Report, Letter, Essay, Review)', note: 'Include crisp headline/date for News Reports, Sender/Receiver blocks for Letters to Editor, and Thesis + Body + Conclusion for Essays.' }
+        ],
+        formulas: [
+          'News Report: Headline → Byline (Date/Place) → Lead Paragraph → Body Details → Conclusion',
+          'Letter to Editor: Sender Addr → Date → The Editor → Subject → Salutation → Body → Complimentary Close'
+        ],
+        tips: 'For literature answers, name the author and text title in the very first sentence, then back up your point with a specific textual event.'
+      },
+      {
+        id: 'nepali',
+        name: 'Nepali',
+        code: '0021',
+        emoji: '🇳🇵',
+        marks: '75 Theory + 25 Internal',
+        color: 'rose',
+        summary: 'Sahitya analysis, Vyakaran (grammar) rules, Nibandha, Chithi/Nivedan formats & comprehension.',
+        chapters: [
+          { id: 'nep-1', title: 'गद्य र पद्य साहित्य (Sahitya Overview)', note: 'कथा, निबन्ध, कविता र नाटकका मूल भाव, चरित्र चित्रण र सन्देशहरूको विश्लेषण।' },
+          { id: 'nep-2', title: 'व्याकरण (Vyakaran Rules)', note: 'पदवर्ग, काल र पक्ष, वाच्य परिवर्तन, करण-अकरण, उपसर्ग-प्रत्यय र समास।' },
+          { id: 'nep-3', title: 'निबन्ध लेखन (Essay Structure)', note: 'आदि (परिचय), मध्य (मुख्य विषयवस्तु र तर्कहरू) र अन्त्य (निष्कर्ष) गरी तीन अनुच्छेदमा सन्तुलित प्रस्तुति।' },
+          { id: 'nep-4', title: 'चिठी र निवेदन (Letter & Application Format)', note: 'मिति, सम्बोधन, विषय, मुख्य व्यहोरा र निवेदक/भवदीयको स्पष्ट ढाँचा।' }
+        ],
+        formulas: [
+          'व्याकरण टिप: वाच्य परिवर्तन गर्दा कर्ता, कर्म र क्रियाको सङ्गति ध्यान दिनुपर्छ।'
+        ],
+        tips: 'शुद्ध हिज्जे, स्पष्ट विराम चिह्न र मौलिक भाषाशैलीले नेपाली विषयमा उच्च अङ्क दिलाउँछ।'
+      },
+      {
+        id: 'computer',
+        name: 'Computer Science',
+        code: '4281',
+        emoji: '💻',
+        marks: '50 Theory + 50 Practical',
+        color: 'cyan',
+        summary: 'DBMS & SQL, Networking, Web Tech II (PHP/JS), C Programming, OOP, SDLC & Cloud Computing.',
+        chapters: [
+          { id: 'cs-1', title: 'DBMS & SQL Queries', note: 'Relational model, Normalization (1NF, 2NF, 3NF), Primary/Foreign Keys, and SQL commands: SELECT, INSERT, UPDATE, DELETE, JOIN.' },
+          { id: 'cs-2', title: 'Data Communication & Networking', note: 'OSI 7-Layer Model, TCP/IP, LAN/MAN/WAN, Topologies (Star, Ring, Mesh), IP addressing & Guided/Unguided media.' },
+          { id: 'cs-3', title: 'Web Technology II (HTML, JS, PHP)', note: 'Client-side validation using JavaScript DOM events and Server-side MySQL connectivity using PHP (mysqli).' },
+          { id: 'cs-4', title: 'C Programming (Functions, Structures, Pointers, File Handling)', note: 'User-defined functions, recursion, struct vs union, pointer arithmetic (* and &), fopen/fprintf/fscanf/fclose modes (r, w, a).' },
+          { id: 'cs-5', title: 'OOP & Software Development Life Cycle (SDLC)', note: 'Encapsulation, Inheritance, Polymorphism, Abstraction. SDLC models: Waterfall, Prototype, Agile.' },
+          { id: 'cs-6', title: 'Recent Trends (Cloud, AI, IoT)', note: 'Cloud Deployment Models: Public, Private, Hybrid. Cloud Service Models: IaaS, PaaS, SaaS. AI & IoT real-world use cases.' }
+        ],
+        formulas: [
+          'SQL: SELECT name, marks FROM students WHERE marks >= 80 ORDER BY marks DESC;',
+          'C File Pointer: FILE *fp; fp = fopen("data.txt", "w"); fprintf(fp, "NEB 12"); fclose(fp);'
+        ],
+        tips: 'In C Programming 8-mark questions, always include #include <stdio.h>, clear variable declarations, comments, and return 0;.'
+      },
+      {
+        id: 'social',
+        name: 'Social Studies & Life Skills',
+        code: '0061',
+        emoji: '🌏',
+        marks: '75 Theory + 25 Internal (Optional Note: Business Studies / Maths)',
+        color: 'violet',
+        summary: 'Social Research, Digital Life, Leadership, Entrepreneurship & Contemporary Nepal issues.',
+        chapters: [
+          { id: 'soc-1', title: 'Social Research & Academic Integrity', note: 'Steps of social research: Problem identification, Literature review, Data collection (Primary/Secondary), Analysis, and Report writing.' },
+          { id: 'soc-2', title: 'Digital Life & Cyber Ethics', note: 'Digital citizenship, cyberbullying prevention, data privacy, and responsible use of social media & AI tools.' },
+          { id: 'soc-3', title: 'Leadership, Teamwork & Life Skills', note: 'Critical thinking, emotional intelligence, conflict resolution, and effective communication skills.' },
+          { id: 'soc-4', title: 'Entrepreneurship & Financial Literacy', note: 'Business plan creation, SWOT analysis, startup ecosystem in Nepal, budgeting, and digital banking.' },
+          { id: 'soc-5', title: 'Contemporary Nepal & Global Issues', note: 'Federalism, migration, climate change resilience, cultural heritage preservation, and sustainable tourism.' },
+          { id: 'soc-6', title: 'Optional Quick Note: Business Studies / Maths', note: 'If you take Business Studies (Management): focus on Planning, Organizing, Staffing, Directing & Controlling. If Maths: Derivatives, Vectors, Matrix & Probability.' }
+        ],
+        formulas: [
+          'SWOT Framework: Strengths (Internal +), Weaknesses (Internal -), Opportunities (External +), Threats (External -)'
+        ],
+        tips: 'Write answers in crisp numbered bullet points with real-life Nepali examples (e.g., local startups, federalism, digital payment systems like eSewa/Khalti).'
+      }
+    ];
+
+    // ============================================================
+    // 2. DATA: 2083 MCQs (18 QUESTIONS ACROSS ALL 6 SUBJECTS)
+    // ============================================================
+    const MCQS = [
+      // Accountancy (3)
+      { id: 1, subject: 'accountancy', tag: '2083 Model', q: 'Which of the following is equal to Prime Cost in a Cost Sheet?', options: ['Direct Material + Factory Overhead', 'Direct Material + Direct Labour + Direct Expenses', 'Works Cost + Admin Overhead', 'Total Cost + Profit'], ans: 1, exp: 'Prime Cost is the sum of all direct costs: Direct Material, Direct Labour, and Direct Expenses.' },
+      { id: 2, subject: 'accountancy', tag: 'Board Pattern', q: 'When forfeited shares are re-issued at a discount, the profit balance remaining in Share Forfeiture A/c is transferred to:', options: ['General Reserve', 'Securities Premium', 'Capital Reserve', 'Profit & Loss A/c'], ans: 2, exp: 'Gain on re-issue of forfeited shares is a capital profit and must be transferred to Capital Reserve.' },
+      { id: 3, subject: 'accountancy', tag: '2083 Model', q: 'A Bin Card is maintained by the:', options: ['Cost Accountant', 'Storekeeper', 'Managing Director', 'Auditor'], ans: 1, exp: 'The Storekeeper maintains the Bin Card in the store room to record physical quantities only.' },
+      // Economics (3)
+      { id: 4, subject: 'economics', tag: '2083 Model', q: 'A firm reaches equilibrium under perfect competition when:', options: ['AC = AR', 'MC = MR and MC cuts MR from below', 'TC = TR', 'MC is maximum'], ans: 1, exp: 'Profit maximization requires both MC = MR (necessary) and MC rising/cutting MR from below (sufficient).' },
+      { id: 5, subject: 'economics', tag: 'Board Pattern', q: 'Which institution implements Monetary Policy in Nepal?', options: ['Ministry of Finance', 'Nepal Rastra Bank (NRB)', 'SEBON', 'Commercial Banks'], ans: 1, exp: 'Nepal Rastra Bank (the central bank) formulates and implements Monetary Policy.' },
+      { id: 6, subject: 'economics', tag: '2083 Model', q: 'If CRR (Cash Reserve Ratio) is 10%, the simple Money Multiplier is:', options: ['5', '10', '20', '100'], ans: 1, exp: 'Money Multiplier = 1 / CRR = 1 / 0.10 = 10.' },
+      // English (3)
+      { id: 7, subject: 'english', tag: '2083 Model', q: 'Who is the author of the short story "A Respectable Woman"?', options: ['Tim Winton', 'Kate Chopin', 'Gabriel García Márquez', 'Anton Chekhov'], ans: 1, exp: 'Kate Chopin wrote "A Respectable Woman", featuring Mrs. Baroda, Gaston, and Gouvernail.' },
+      { id: 8, subject: 'english', tag: 'Board Pattern', q: 'Choose the correct passive form: "They are painting the house."', options: ['The house is painted by them.', 'The house is being painted by them.', 'The house was being painted.', 'The house has been painted.'], ans: 1, exp: 'Present continuous active (is/are + V-ing) converts to is/are + being + V3.' },
+      { id: 9, subject: 'english', tag: '2083 Model', q: 'In the poem "A Day" by Emily Dickinson, what does the poem mainly symbolize?', options: ['Urban life', 'Sunrise, sunset, and the cycle of life & death', 'War and peace', 'Technology'], ans: 1, exp: 'The poem describes a sunrise and sunset as metaphors for life, mystery, and death.' },
+      // Computer Science (3)
+      { id: 10, subject: 'computer', tag: '2083 Model', q: 'Which SQL command is used to modify existing records in a table?', options: ['ALTER', 'UPDATE', 'MODIFY', 'INSERT'], ans: 1, exp: 'UPDATE modifies existing row data, while ALTER changes table structure.' },
+      { id: 11, subject: 'computer', tag: 'Board Pattern', q: 'Which Cloud Service Model provides virtualized computing resources over the internet (like virtual machines & storage)?', options: ['SaaS', 'PaaS', 'IaaS', 'DBaaS'], ans: 2, exp: 'IaaS (Infrastructure as a Service) offers virtualized hardware resources like VMs, networks, and storage.' },
+      { id: 12, subject: 'computer', tag: '2083 Model', q: 'In C programming, which file opening mode appends data to the end of an existing file?', options: ['"r"', '"w"', '"a"', '"x"'], ans: 2, exp: 'The "a" (append) mode preserves existing content and writes new data at the end.' },
+      // Social Studies (3)
+      { id: 13, subject: 'social', tag: '2083 Model', q: 'In a SWOT analysis, "Opportunities" and "Threats" are considered:', options: ['Internal factors', 'External factors', 'Financial ratios', 'Legal laws'], ans: 1, exp: 'Strengths & Weaknesses are internal; Opportunities & Threats are external environmental factors.' },
+      { id: 14, subject: 'social', tag: 'Board Pattern', q: 'Which of the following is an example of Primary Data collection in social research?', options: ['Textbook', 'Government census report', 'Field questionnaire / Interview', 'Newspaper archive'], ans: 2, exp: 'Primary data is collected firsthand by the researcher using surveys, interviews, or observations.' },
+      { id: 15, subject: 'social', tag: '2083 Model', q: 'Digital citizenship primarily promotes:', options: ['Online piracy', 'Ethical, safe & responsible use of technology', 'Sharing passwords', 'Cyberbullying'], ans: 1, exp: 'Good digital citizens practice online safety, respect, privacy, and ethical behavior.' },
+      // Nepali (3)
+      { id: 16, subject: 'nepali', tag: '2083 Model', q: 'तलका मध्ये कुन चाहिँ निबन्धको सही संरचना हो?', options: ['आदि, मध्य, अन्त्य', 'सम्बोधन, विषय, भवदीय', 'शीर्षक मात्र', 'प्रश्न र उत्तर'], ans: 0, exp: 'निबन्ध लेखनमा आदि (परिचय), मध्य (व्याख्या/तर्क) र अन्त्य (निष्कर्ष) मुख्य तीन भाग हुन्छन्।' },
+      { id: 17, subject: 'nepali', tag: 'Board Pattern', q: 'कर्ताको प्रधानता हुने वाच्यलाई के भनिन्छ?', options: ['कर्मवाच्य', 'भाववाच्य', 'कर्तृवाच्य', 'प्रेरणार्थक'], ans: 2, exp: 'वाक्यमा कर्ता मुख्य हुने वाच्य कर्तृवाच्य हो।' },
+      { id: 18, subject: 'nepali', tag: '2083 Model', q: 'निवेदनको अन्त्यमा बायाँतिर वा दायाँतिर के लेखिन्छ?', options: ['प्रमुख अतिथि', 'निवेदक', 'सम्पर्क अधिकारी', 'प्रकाशक'], ans: 1, exp: 'निवेदनको समापनमा "निवेदक" लेखी नाम र ठेगाना उल्लेख गरिन्छ।' }
+    ];
+
+    // ============================================================
+    // 3. DATA: SUBJECTIVE PRACTICE QUESTIONS (ACCORDION)
+    // ============================================================
+    const SUBJECTIVE = [
+      {
+        subject: 'accountancy', tag: '2083 Model • 5 Marks',
+        q: 'Differentiate between Store Ledger and Bin Card in any five points.',
+        a: '1. Department: Store Ledger is kept by Cost Accounting Dept; Bin Card is kept by Storekeeper.\n2. Columns: Store Ledger records both quantity & value (rate/amount); Bin Card records quantity only.\n3. Timing: Posted periodically from documents; Bin Card is updated immediately during physical receipt/issue.\n4. Purpose: Used for cost valuation and financial control; Bin Card is used for physical stock tracking.\n5. Location: Kept in the accounting office; Bin Card is hung near the physical storage bin.'
+      },
+      {
+        subject: 'computer', tag: 'Board Pattern • 8 Marks',
+        q: 'Explain Cloud Computing deployment models (Public, Private, Hybrid) and service models (IaaS, PaaS, SaaS).',
+        a: 'Deployment Models:\n• Public Cloud: Owned and operated by third-party providers (e.g., AWS, Azure) over the public internet.\n• Private Cloud: Dedicated exclusively to a single organization for higher security and control.\n• Hybrid Cloud: Combines public and private clouds, allowing data/apps to share between them.\n\nService Models:\n• IaaS (Infrastructure as a Service): Virtual machines, storage, networks.\n• PaaS (Platform as a Service): Managed runtime and development tools for coders.\n• SaaS (Software as a Service): Ready-to-use software via browser (e.g., Gmail, Google Docs).'
+      },
+      {
+        subject: 'economics', tag: '2083 Model • 5 Marks',
+        q: 'Explain how Nepal Rastra Bank controls inflation using Monetary Policy tools.',
+        a: 'NRB uses Contractionary Monetary Policy to reduce excess money supply:\n1. Raising Bank Rate / Repo Rate: Makes borrowing from NRB costlier for commercial banks.\n2. Increasing CRR & SLR: Forces banks to hold more reserves, reducing their lending capacity.\n3. Open Market Operations (OMO): Selling government bonds absorbs excess liquidity from the market.\nResult: Aggregate demand cools down, stabilizing price levels.'
+      },
+      {
+        subject: 'english', tag: '2083 Model • 5 Marks',
+        q: 'Write the exact format outline of a formal Letter to the Editor complaining about irregular water supply.',
+        a: 'Sender\'s Address (e.g., Suryabinayak, Bhaktapur)\nDate (e.g., 17 December 2026)\n\nThe Editor\nThe Kathmandu Post\nKathmandu, Nepal\n\nSubject: Complaint regarding irregular drinking water supply.\n\nDear Sir/Madam,\n• Para 1: Introduce the issue clearly and mention locality.\n• Para 2: Explain hardships faced by students, families, and businesses.\n• Para 3: Request concerned authorities (KUKL) to take urgent action.\n\nYours sincerely,\n[Your Name]'
+      }
+    ];
+
+    // ============================================================
+    // 4. STATE MANAGEMENT (LOCALSTORAGE)
+    // ============================================================
+    const STORAGE_KEY = 'neb12_kshitij_state_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!state.completedChapters) state.completedChapters = [];
+    if (!state.quizAnswers) state.quizAnswers = {};
+    if (!state.bestScore) state.bestScore = 0;
+
+    let currentView = 'dashboard';
+    let currentSubjectId = 'accountancy';
+    let currentQuizFilter = 'all';
+    let readingSize = 15;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgressUI();
+    }
+
+    // ============================================================
+    // 5. UI UTILITIES (TOAST, THEME, FONT SIZE, COPY)
+    // ============================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied formula to clipboard!');
+    }
+
+    function adjustFontSize(delta) {
+      readingSize = Math.min(20, Math.max(13, readingSize + delta));
+      document.getElementById('reading-root').style.setProperty('--reading-size', readingSize + 'px');
+      showToast(`Reading size: ${readingSize}px`);
+    }
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('neb12_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('neb12_theme') === 'dark' || (!localStorage.getItem('neb12_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+
+    // ============================================================
+    // 6. NAVIGATION & RENDERING
+    // ============================================================
+    function switchView(view, subjectId = null) {
+      currentView = view;
+      if (subjectId) currentSubjectId = subjectId;
+
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      // Highlight nav buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = (btn.dataset.view === view && view !== 'subject') || (view === 'subject' && btn.dataset.subject === currentSubjectId);
+        btn.className = `nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${
+          isActive
+            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+        }`;
+      });
+
+      if (view === 'subject') renderSubject(currentSubjectId);
+      if (view === 'quiz') renderQuizSection();
+      if (view === 'calculator') {
+        calcDepreciation();
+        calcRatiosAndBep();
+        calcGpa();
+      }
+
+      // Close mobile drawer
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSidebarAndDashboard() {
+      const sb = document.getElementById('sidebar-subjects');
+      const grid = document.getElementById('dashboard-subject-grid');
+      sb.innerHTML = '';
+      grid.innerHTML = '';
+
+      SUBJECTS.forEach(sub => {
+        // Sidebar item
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition';
+        btn.dataset.view = 'subject';
+        btn.dataset.subject = sub.id;
+        btn.innerHTML = `<span class="flex items-center gap-2.5 truncate"><span>${sub.emoji}</span><span class="truncate">${sub.name}</span></span><span class="text-[10px] font-mono text-slate-400">${sub.code}</span>`;
+        btn.onclick = () => switchView('subject', sub.id);
+        sb.appendChild(btn);
+
+        // Dashboard card
+        const completedCount = sub.chapters.filter(c => state.completedChapters.includes(c.id)).length;
+        const pct = Math.round((completedCount / sub.chapters.length) * 100);
+        const card = document.createElement('div');
+        card.className = 'group rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-5 hover:border-indigo-300 dark:hover:border-indigo-500/40 hover:shadow-md transition cursor-pointer flex flex-col justify-between';
+        card.onclick = () => switchView('subject', sub.id);
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">${sub.emoji}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Code: ${sub.code}</span>
+            </div>
+            <h4 class="font-display font-bold text-base group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${sub.name}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">${sub.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-500">${completedCount}/${sub.chapters.length} chapters done</span>
+            <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${pct}%</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSubject(id) {
+      const sub = SUBJECTS.find(s => s.id === id);
+      if (!sub) return;
+      const container = document.getElementById('subject-content');
+
+      const econSvg = sub.hasDiagram ? `
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <h4 class="font-display font-bold text-base mb-1">Key Diagram: Demand &amp; Supply Equilibrium</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Market equilibrium occurs at point E where Quantity Demanded (D) equals Quantity Supplied (S).</p>
+          <div class="flex justify-center">
+            <svg viewBox="0 0 360 220" class="w-full max-w-md h-auto text-slate-700 dark:text-slate-200">
+              <!-- Axes -->
+              <line x1="50" y1="20" x2="50" y2="185" stroke="currentColor" stroke-width="2" />
+              <line x1="50" y1="185" x2="330" y2="185" stroke="currentColor" stroke-width="2" />
+              <!-- Demand Curve -->
+              <line x1="80" y1="40" x2="290" y2="165" stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+              <text x="295" y="168" fill="#6366f1" font-size="12" font-weight="bold">D</text>
+              <!-- Supply Curve -->
+              <line x1="80" y1="165" x2="290" y2="40" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+              <text x="295" y="44" fill="#10b981" font-size="12" font-weight="bold">S</text>
+              <!-- Equilibrium Dashed Lines -->
+              <line x1="50" y1="102.5" x2="185" y2="102.5" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5" />
+              <line x1="185" y1="102.5" x2="185" y2="185" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5" />
+              <!-- Point E -->
+              <circle cx="185" cy="102.5" r="5" fill="#f59e0b" />
+              <text x="195" y="100" fill="#f59e0b" font-size="12" font-weight="bold">E (Equilibrium)</text>
+              <!-- Labels -->
+              <text x="16" y="106" fill="currentColor" font-size="11" font-weight="600">P*</text>
+              <text x="179" y="202" fill="currentColor" font-size="11" font-weight="600">Q*</text>
+              <text x="12" y="30" fill="#94a3b8" font-size="11">Price</text>
+              <text x="260" y="208" fill="#94a3b8" font-size="11">Quantity</text>
+            </svg>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">NEB Code: ${sub.code}</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">${sub.marks}</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold flex items-center gap-3"><span>${sub.emoji}</span> ${sub.name}</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${sub.summary}</p>
+        </div>
+
+        ${econSvg}
+
+        <!-- Chapters Checklist -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
+          <h3 class="font-display font-bold text-lg mb-4">Syllabus Units &amp; Revision Notes</h3>
+          <div class="space-y-3">
+            ${sub.chapters.map(ch => {
+              const checked = state.completedChapters.includes(ch.id);
+              return `
+                <label class="flex items-start gap-3 p-4 rounded-xl border transition cursor-pointer ${
+                  checked
+                    ? 'bg-emerald-50/50 dark:bg-emerald-500/5 border-emerald-200 dark:border-emerald-500/30'
+                    : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-700/60 hover:border-indigo-300 dark:hover:border-indigo-500/40'
+                }">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChapter('${ch.id}')" class="mt-1 w-4 h-4 rounded accent-indigo-600 shrink-0" />
+                  <div>
+                    <p class="font-semibold text-sm ${checked ? 'line-through text-slate-500 dark:text-slate-400' : ''}">${ch.title}</p>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${ch.note}</p>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Formulas & Exam Tip -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5">
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">Key Formulas &amp; Syntax</h4>
+            <ul class="space-y-2">
+              ${sub.formulas.map(f => `<li class="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800/70 font-mono text-xs break-words">${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/30 p-5">
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-2">Kshitij's Board Exam Tip</h4>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${sub.tips}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleChapter(chId) {
+      if (state.completedChapters.includes(chId)) {
+        state.completedChapters = state.completedChapters.filter(id => id !== chId);
+      } else {
+        state.completedChapters.push(chId);
+      }
+      saveState();
+      renderSidebarAndDashboard();
+      if (currentView === 'subject') renderSubject(currentSubjectId);
+    }
+
+    function updateProgressUI() {
+      const totalChapters = SUBJECTS.reduce((acc, s) => acc + s.chapters.length, 0);
+      const done = state.completedChapters.length;
+      const pct = totalChapters ? Math.round((done / totalChapters) * 100) : 0;
+
+      document.getElementById('sidebar-progress-pct').textContent = `${pct}%`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+      document.getElementById('stat-chapters').textContent = `${done} / ${totalChapters}`;
+      document.getElementById('stat-mcqs').textContent = MCQS.length;
+      document.getElementById('sidebar-quiz-score').textContent = state.bestScore ? `${state.bestScore} / ${MCQS.length}` : '—';
+    }
+
+    // ============================================================
+    // 7. LIVE COST SHEET CALCULATOR
+    // ============================================================
+    function calcCostSheet() {
+      const val = id => Number(document.getElementById(id).value) || 0;
+      const fmt = n => n.toLocaleString('en-IN');
+
+      const prime = val('cs-dm') + val('cs-dl') + val('cs-de');
+      const works = prime + val('cs-foh');
+      const cop = works + val('cs-aoh');
+      const total = cop + val('cs-soh');
+      const sales = total + val('cs-profit');
+
+      document.getElementById('cs-prime').textContent = fmt(prime);
+      document.getElementById('cs-works').textContent = fmt(works);
+      document.getElementById('cs-cop').textContent = fmt(cop);
+      document.getElementById('cs-total').textContent = fmt(total);
+      document.getElementById('cs-sales').textContent = fmt(sales);
+    }
+    ['cs-dm', 'cs-dl', 'cs-de', 'cs-foh', 'cs-aoh', 'cs-soh', 'cs-profit'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcCostSheet);
+    });
+
+    // ============================================================
+    // 8. 2083 QUIZ & SUBJECTIVE SOLVER
+    // ============================================================
+    function renderQuizSection() {
+      // Filter pills
+      const filtersEl = document.getElementById('quiz-filters');
+      const filterItems = [{ id: 'all', label: 'All 6 Subjects' }, ...SUBJECTS.map(s => ({ id: s.id, label: s.name }))];
+      filtersEl.innerHTML = filterItems.map(f => `
+        <button onclick="setQuizFilter('${f.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium transition border ${
+          currentQuizFilter === f.id
+            ? 'bg-indigo-600 text-white border-indigo-600'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }">${f.label}</button>
+      `).join('');
+
+      // MCQs
+      const filteredMcqs = currentQuizFilter === 'all' ? MCQS : MCQS.filter(q => q.subject === currentQuizFilter);
+      const mcqContainer = document.getElementById('mcq-container');
+      mcqContainer.innerHTML = filteredMcqs.map((q, idx) => {
+        const picked = state.quizAnswers[q.id];
+        const answered = picked !== undefined;
+        const isCorrect = picked === q.ans;
+        return `
+          <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.subject} • ${q.tag}</span>
+              </div>
+              <p class="font-semibold text-sm mb-3">${idx + 1}. ${q.q}</p>
+              <div class="space-y-2">
+                ${q.options.map((opt, oIdx) => {
+                  let cls = 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+                  if (answered) {
+                    if (oIdx === q.ans) cls = 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-medium';
+                    else if (oIdx === picked) cls = 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-800 dark:text-rose-200';
+                  }
+                  return `<button onclick="answerMcq(${q.id}, ${oIdx})" ${answered ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            ${answered ? `<p class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}"><strong>${isCorrect ? 'Correct!' : 'Incorrect.'}</strong> ${q.exp}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Live score
+      const correctCount = Object.entries(state.quizAnswers).filter(([qid, ans]) => {
+        const found = MCQS.find(m => m.id == qid);
+        return found && found.ans === ans;
+      }).length;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      document.getElementById('live-quiz-score').textContent = `${correctCount} / ${answeredCount}`;
+
+      // Subjective Accordions
+      const filteredSubj = currentQuizFilter === 'all' ? SUBJECTIVE : SUBJECTIVE.filter(s => s.subject === currentQuizFilter);
+      const subjEl = document.getElementById('subjective-container');
+      subjEl.innerHTML = filteredSubj.length ? filteredSubj.map(s => `
+        <div class="accordion-item rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+            <div>
+              <span class="text-[10px] font-mono font-semibold uppercase text-indigo-600 dark:text-indigo-400">${s.subject} • ${s.tag}</span>
+              <p class="font-semibold text-sm sm:text-base mt-1">${s.q}</p>
+            </div>
+            <span class="shrink-0 px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Show Answer</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed bg-slate-50/50 dark:bg-slate-950/40">${s.a}</div>
+            </div>
+          </div>
+        </div>
+      `).join('') : `<p class="text-sm text-slate-500 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Select "All 6 Subjects" to view additional subjective model answers.</p>`;
+    }
+
+    function setQuizFilter(filterId) {
+      currentQuizFilter = filterId;
+      renderQuizSection();
+    }
+
+    function answerMcq(qid, optionIdx) {
+      state.quizAnswers[qid] = optionIdx;
+      const correctCount = Object.entries(state.quizAnswers).filter(([id, ans]) => {
+        const found = MCQS.find(m => m.id == id);
+        return found && found.ans === ans;
+      }).length;
+      if (correctCount > state.bestScore) state.bestScore = correctCount;
+      saveState();
+      renderQuizSection();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      saveState();
+      renderQuizSection();
+      showToast('Quiz reset — good luck!');
+    }
+
+    // ============================================================
+    // 9. GLOBAL QUICK SEARCH
+    // ============================================================
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const panel = document.getElementById('search-results-panel');
+      const list = document.getElementById('search-results-list');
+      if (!q) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+
+      const hits = [];
+      SUBJECTS.forEach(sub => {
+        sub.chapters.forEach(ch => {
+          if (ch.title.toLowerCase().includes(q) || ch.note.toLowerCase().includes(q) || sub.name.toLowerCase().includes(q)) {
+            hits.push({ label: `${sub.emoji} ${sub.name} — ${ch.title}`, action: () => switchView('subject', sub.id) });
+          }
+        });
+      });
+      MCQS.forEach(m => {
+        if (m.q.toLowerCase().includes(q) || m.exp.toLowerCase().includes(q)) {
+          hits.push({ label: `⚡ MCQ (${m.subject}): ${m.q}`, action: () => { setQuizFilter(m.subject); switchView('quiz'); } });
+        }
+      });
+
+      list.innerHTML = hits.length
+        ? hits.slice(0, 8).map((h, i) => `<button data-hit="${i}" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 transition truncate">${h.label}</button>`).join('')
+        : `<p class="text-xs text-slate-500">No matches found for "${query}".</p>`;
+
+      list.querySelectorAll('button[data-hit]').forEach(btn => {
+        btn.onclick = () => { hits[btn.dataset.hit].action(); clearSearch(); };
+      });
+    }
+
+    function clearSearch() {
+      const desktopSearch = document.getElementById('global-search');
+      const mobileSearch = document.getElementById('global-search-mobile');
+      if (desktopSearch) desktopSearch.value = '';
+      if (mobileSearch) mobileSearch.value = '';
+      document.getElementById('search-results-panel').classList.add('hidden');
+    }
+
+    const desktopSearchEl = document.getElementById('global-search');
+    const mobileSearchEl = document.getElementById('global-search-mobile');
+    if (desktopSearchEl) desktopSearchEl.addEventListener('input', e => handleSearch(e.target.value));
+    if (mobileSearchEl) mobileSearchEl.addEventListener('input', e => handleSearch(e.target.value));
+
+    // Attach static nav buttons
+    document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
+      if (!btn.dataset.subject) btn.onclick = () => switchView(btn.dataset.view);
+    });
+
+    // ============================================================
+    // 10. INITIALIZE APP
+    // ============================================================
+    // 10. SCIENTIFIC, ACCOUNTANCY & GPA CALCULATORS
+    // ============================================================
+    let sciExpr = '';
+    let sciMemVal = 0;
+    let sciHistory = [];
+
+    function updateSciDisplay(resultText = null) {
+      document.getElementById('sci-expr').textContent = sciExpr || '0';
+      if (resultText !== null) {
+        document.getElementById('sci-result').textContent = resultText;
+      }
+      document.getElementById('calc-mem-badge').textContent = `MEM: ${sciMemVal}`;
+    }
+
+    function sciAppend(token) {
+      if (sciExpr === '0' && /[0-9.]/.test(token)) sciExpr = '';
+      sciExpr += token;
+      updateSciDisplay();
+    }
+
+    function sciFn(fnWithParen) {
+      sciExpr += fnWithParen;
+      updateSciDisplay();
+    }
+
+    function sciClear() {
+      sciExpr = '';
+      updateSciDisplay('0');
+    }
+
+    function sciBackspace() {
+      sciExpr = sciExpr.slice(0, -1);
+      updateSciDisplay(sciExpr ? undefined : '0');
+    }
+
+    function sciMem(action) {
+      const currentNum = parseFloat(document.getElementById('sci-result').textContent) || 0;
+      if (action === 'add') {
+        sciMemVal += currentNum;
+        showToast(`Added ${currentNum} to memory`);
+      } else if (action === 'recall') {
+        sciAppend(String(sciMemVal));
+      } else if (action === 'clear') {
+        sciMemVal = 0;
+        showToast('Memory cleared');
+      }
+      updateSciDisplay();
+    }
+
+    function degToRad(deg) { return (deg * Math.PI) / 180; }
+    function sin(x) { return Number(Math.sin(degToRad(x)).toFixed(10)); }
+    function cos(x) { return Number(Math.cos(degToRad(x)).toFixed(10)); }
+    function tan(x) {
+      const mod = ((x % 180) + 180) % 180;
+      if (mod === 90) throw new Error('Undefined');
+      return Number(Math.tan(degToRad(x)).toFixed(10));
+    }
+    function log(x) { return Math.log10(x); }
+    function ln(x) { return Math.log(x); }
+    function sqrt(x) { return Math.sqrt(x); }
+
+    function sciEvaluate() {
+      if (!sciExpr.trim()) return;
+      try {
+        const sanitized = sciExpr
+          .replace(/π/g, `(${Math.PI})`)
+          .replace(/\be\b/g, `(${Math.E})`)
+          .replace(/\^/g, '**')
+          .replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+
+        // Evaluate safely within math scope
+        const val = Function('sin', 'cos', 'tan', 'log', 'ln', 'sqrt', `"use strict"; return (${sanitized});`)(sin, cos, tan, log, ln, sqrt);
+        if (!Number.isFinite(val)) throw new Error('Math Error');
+
+        const formatted = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(8)));
+        document.getElementById('sci-result').textContent = formatted;
+        sciHistory.unshift({ expr: sciExpr, res: formatted });
+        sciHistory = sciHistory.slice(0, 12);
+        renderCalcHistory();
+        sciExpr = formatted;
+        updateSciDisplay(formatted);
+      } catch (_) {
+        document.getElementById('sci-result').textContent = 'Error';
+      }
+    }
+
+    function renderCalcHistory() {
+      const el = document.getElementById('sci-history');
+      if (!sciHistory.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400">No calculations yet. Type or click numbers to compute.</p>';
+        return;
+      }
+      el.innerHTML = sciHistory.map(item => `
+        <button onclick="sciExpr='${item.res}'; updateSciDisplay('${item.res}');" class="w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 transition flex items-center justify-between gap-2 font-mono text-xs">
+          <span class="text-slate-500 dark:text-slate-400 truncate">${item.expr}</span>
+          <span class="font-bold text-slate-900 dark:text-white shrink-0">= ${item.res}</span>
+        </button>
+      `).join('');
+    }
+
+    function clearCalcHistory() {
+      sciHistory = [];
+      renderCalcHistory();
+    }
+
+    // Keyboard support for Scientific Calculator when visible or Quick Drawer open
+    document.addEventListener('keydown', e => {
+      const drawerOpen = !document.getElementById('quick-calc-drawer').classList.contains('translate-x-full');
+      if (currentView !== 'calculator' && !drawerOpen) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if (/^[0-9+\-*/().%^]$/.test(e.key)) {
+        e.preventDefault();
+        sciAppend(e.key);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        sciEvaluate();
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        sciBackspace();
+      } else if (e.key === 'Escape') {
+        sciClear();
+      }
+    });
+
+    // Calculator sub-tabs
+    function switchCalcTab(tab) {
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`calc-panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.calc-tab-btn').forEach(btn => {
+        const active = btn.dataset.calcTab === tab;
+        btn.className = `calc-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+          active
+            ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+        }`;
+      });
+    }
+
+    // Depreciation Calculator (SLM & WDV)
+    function calcDepreciation() {
+      const cost = Number(document.getElementById('dep-cost').value) || 0;
+      const scrap = Number(document.getElementById('dep-scrap').value) || 0;
+      const life = Math.max(1, Math.min(25, Number(document.getElementById('dep-life').value) || 1));
+      const rate = (Number(document.getElementById('dep-rate').value) || 0) / 100;
+      const method = document.getElementById('dep-method').value;
+      const fmt = n => `Rs. ${Math.round(n).toLocaleString('en-IN')}`;
+
+      let opening = cost;
+      const slmAnnual = (cost - scrap) / life;
+      const rows = [];
+
+      for (let yr = 1; yr <= life; yr++) {
+        let dep = method === 'slm' ? slmAnnual : opening * rate;
+        if (opening - dep < 0) dep = opening;
+        const closing = opening - dep;
+        rows.push(`
+          <tr>
+            <td class="text-left font-sans font-medium">Year ${yr}</td>
+            <td>${fmt(opening)}</td>
+            <td class="text-rose-600 dark:text-rose-400">${fmt(dep)}</td>
+            <td class="font-semibold">${fmt(closing)}</td>
+          </tr>
+        `);
+        opening = closing;
+      }
+
+      document.getElementById('dep-schedule-body').innerHTML = rows.join('');
+      const y1Dep = method === 'slm' ? slmAnnual : cost * rate;
+      document.getElementById('dep-y1').textContent = fmt(y1Dep);
+      document.getElementById('dep-formula-note').textContent = method === 'slm'
+        ? 'SLM = (Cost - Scrap) / Useful Life'
+        : 'WDV = Opening Book Value × Depreciation Rate';
+    }
+    ['dep-cost', 'dep-scrap', 'dep-life', 'dep-rate', 'dep-method'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDepreciation);
+      document.getElementById(id).addEventListener('change', calcDepreciation);
+    });
+
+    // Ratio & Break-Even Calculator
+    function calcRatiosAndBep() {
+      const sales = Number(document.getElementById('rb-sales').value) || 0;
+      const gp = Number(document.getElementById('rb-gp').value) || 0;
+      const np = Number(document.getElementById('rb-np').value) || 0;
+      const fc = Number(document.getElementById('rb-fc').value) || 0;
+      const sp = Number(document.getElementById('rb-sp').value) || 0;
+      const vc = Number(document.getElementById('rb-vc').value) || 0;
+      const ca = Number(document.getElementById('rb-ca').value) || 0;
+      const cl = Number(document.getElementById('rb-cl').value) || 0;
+
+      const gpr = sales ? ((gp / sales) * 100).toFixed(2) + '%' : '0.00%';
+      const npr = sales ? ((np / sales) * 100).toFixed(2) + '%' : '0.00%';
+      const cr = cl ? (ca / cl).toFixed(2) + ' : 1' : '—';
+      const contribPerUnit = sp - vc;
+      const bepUnits = contribPerUnit > 0 ? Math.ceil(fc / contribPerUnit) : 0;
+      const bepSales = bepUnits * sp;
+
+      document.getElementById('out-gpr').textContent = gpr;
+      document.getElementById('out-npr').textContent = npr;
+      document.getElementById('out-cr').textContent = cr;
+      document.getElementById('out-bep-u').textContent = bepUnits.toLocaleString('en-IN');
+      document.getElementById('out-bep-rs').textContent = `Rs. ${bepSales.toLocaleString('en-IN')}`;
+    }
+    ['rb-sales', 'rb-gp', 'rb-np', 'rb-fc', 'rb-sp', 'rb-vc', 'rb-ca', 'rb-cl'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcRatiosAndBep);
+    });
+
+    // NEB Class 12 GPA & Marks Estimator (4.0 NEB grading scale)
+    const GPA_SUBJECTS = [
+      { name: 'English', marks: 82 },
+      { name: 'Nepali', marks: 78 },
+      { name: 'Accountancy', marks: 88 },
+      { name: 'Economics', marks: 80 },
+      { name: 'Computer Science', marks: 90 },
+      { name: 'Social Studies & Life Skills', marks: 84 }
+    ];
+
+    function marksToGradePoint(m) {
+      if (m >= 90) return { gp: 4.0, grade: 'A+' };
+      if (m >= 80) return { gp: 3.6, grade: 'A' };
+      if (m >= 70) return { gp: 3.2, grade: 'B+' };
+      if (m >= 60) return { gp: 2.8, grade: 'B' };
+      if (m >= 50) return { gp: 2.4, grade: 'C+' };
+      if (m >= 40) return { gp: 2.0, grade: 'C' };
+      if (m >= 35) return { gp: 1.6, grade: 'D' };
+      return { gp: 0.0, grade: 'NG' };
+    }
+
+    function renderGpaRows() {
+      const container = document.getElementById('gpa-rows');
+      container.innerHTML = GPA_SUBJECTS.map((sub, i) => {
+        const info = marksToGradePoint(sub.marks);
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+            <span class="text-xs sm:text-sm font-medium min-w-[160px]">${sub.name}</span>
+            <div class="flex items-center gap-3">
+              <input type="number" min="0" max="100" value="${sub.marks}" onchange="updateGpaMark(${i}, this.value)" class="w-20 px-2.5 py-1.5 rounded-lg font-mono text-sm text-right bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+              <span class="text-xs font-mono text-slate-400">/ 100</span>
+              <span id="gpa-badge-${i}" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">${info.grade} (${info.gp.toFixed(1)})</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      calcGpa();
+    }
+
+    function updateGpaMark(index, val) {
+      const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      GPA_SUBJECTS[index].marks = clamped;
+      const info = marksToGradePoint(clamped);
+      const badge = document.getElementById(`gpa-badge-${index}`);
+      if (badge) badge.textContent = `${info.grade} (${info.gp.toFixed(1)})`;
+      calcGpa();
+    }
+
+    function calcGpa() {
+      const total = GPA_SUBJECTS.reduce((acc, s) => acc + s.marks, 0);
+      const maxTotal = GPA_SUBJECTS.length * 100;
+      const pct = maxTotal ? (total / maxTotal) * 100 : 0;
+      const avgGp = GPA_SUBJECTS.reduce((acc, s) => acc + marksToGradePoint(s.marks).gp, 0) / GPA_SUBJECTS.length;
+
+      document.getElementById('gpa-total-marks').textContent = `${total} / ${maxTotal}`;
+      document.getElementById('gpa-pct').textContent = `${pct.toFixed(2)}%`;
+      document.getElementById('gpa-score').textContent = avgGp.toFixed(2);
+    }
+
+    function resetGpaDefaults() {
+      const defaults = [82, 78, 88, 80, 90, 84];
+      GPA_SUBJECTS.forEach((s, i) => s.marks = defaults[i]);
+      renderGpaRows();
+      showToast('Sample NEB marks restored');
+    }
+
+    // Quick-access drawer mirrors the scientific keypad cleanly
+    function toggleQuickCalcDrawer() {
+      const drawer = document.getElementById('quick-calc-drawer');
+      const mount = document.getElementById('quick-calc-mount');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed && !mount.dataset.initialized) {
+        mount.dataset.initialized = 'true';
+        mount.innerHTML = `
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3.5 mb-3 text-right">
+            <div id="qc-expr" class="font-mono text-xs text-slate-500 break-all">0</div>
+            <div id="qc-res" class="font-mono text-2xl font-bold mt-0.5 break-all">0</div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 font-mono text-xs mb-2">
+            <button onclick="qcAction('sin(')" class="py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">sin</button>
+            <button onclick="qcAction('cos(')" class="py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">cos</button>
+            <button onclick="qcAction('sqrt(')" class="py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">√</button>
+            <button onclick="qcAction('^')" class="py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">xʸ</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 font-mono text-sm">
+            <button onclick="qcAction('AC')" class="py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold">AC</button>
+            <button onclick="qcAction('DEL')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800">⌫</button>
+            <button onclick="qcAction('%')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800">%</button>
+            <button onclick="qcAction('/')" class="py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold">÷</button>
+            ${['7','8','9','*','4','5','6','-','1','2','3','+'].map(k => `
+              <button onclick="qcAction('${k}')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 font-semibold">${k === '*' ? '×' : k === '-' ? '−' : k}</button>
+            `).join('')}
+            <button onclick="qcAction('0')" class="col-span-2 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 font-semibold">0</button>
+            <button onclick="qcAction('.')" class="py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 font-semibold">.</button>
+            <button onclick="qcAction('=')" class="py-2.5 rounded-xl bg-indigo-600 text-white font-bold">=</button>
+          </div>
+        `;
+      }
+
+      drawer.classList.toggle('translate-x-full');
+      syncQuickCalcDisplay();
+    }
+
+    function syncQuickCalcDisplay() {
+      const eEl = document.getElementById('qc-expr');
+      const rEl = document.getElementById('qc-res');
+      if (eEl && rEl) {
+        eEl.textContent = sciExpr || '0';
+        rEl.textContent = document.getElementById('sci-result').textContent;
+      }
+    }
+
+    function qcAction(key) {
+      if (key === 'AC') sciClear();
+      else if (key === 'DEL') sciBackspace();
+      else if (key === '=') sciEvaluate();
+      else sciAppend(key);
+      syncQuickCalcDisplay();
+    }
+
+    // ============================================================
+    // 11. INITIALIZE APP
+    // ============================================================
+    renderSidebarAndDashboard();
+    updateProgressUI();
+    calcCostSheet();
+    renderGpaRows();
+    calcDepreciation();
+    calcRatiosAndBep();
+    switchView('dashboard');
+  </script>
+</body>
+</html>
